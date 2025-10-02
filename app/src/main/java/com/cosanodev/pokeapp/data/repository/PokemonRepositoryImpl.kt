@@ -1,11 +1,7 @@
 package com.cosanodev.pokeapp.data.repository
 
 import androidx.paging.Pager
-import androidx.paging.PagingConfig
 import androidx.paging.PagingData
-import com.cosanodev.pokeapp.data.DataConstants.PAGINATION_ITEMS_TO_PREFETCH
-import com.cosanodev.pokeapp.data.DataConstants.POKE_API_LOADED_ITEMS
-import com.cosanodev.pokeapp.data.PokemonPagingSource
 import com.cosanodev.pokeapp.data.datasource.PokeApiService
 import com.cosanodev.pokeapp.data.response.PokemonDetailResponse
 import com.cosanodev.pokeapp.data.response.PokemonSpeciesDetailResponse
@@ -17,12 +13,13 @@ import kotlinx.coroutines.flow.Flow
 import retrofit2.HttpException
 import javax.inject.Inject
 
-class PokemonRepositoryImpl @Inject constructor(val pokeApi: PokeApiService): PokemonRepository {
+class PokemonRepositoryImpl @Inject constructor(
+    val pokeApi: PokeApiService,
+    val pokemonPager: Pager<Int, PokemonEntity>
+): PokemonRepository {
+
     override fun getPokemon(): Flow<PagingData<PokemonEntity>> {
-        return Pager(config = PagingConfig(pageSize = POKE_API_LOADED_ITEMS, prefetchDistance = PAGINATION_ITEMS_TO_PREFETCH),
-            pagingSourceFactory = {
-                PokemonPagingSource(pokeApi)
-            }).flow
+        return pokemonPager.flow
     }
 
     override suspend fun getPokemonDetails(pokemonId: Int): PokemonDetailEntity {
