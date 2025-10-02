@@ -15,7 +15,7 @@ interface PokeApiService {
     suspend fun fetchPokemonList(
         @Query("offset") offset: Int = POKE_API_OFFSET,
         @Query("limit") limit: Int = POKE_API_LOADED_ITEMS
-    ): PokemonResponse
+    ): Response<PokemonResponse>
 
     @GET("pokemon/{pokemonId}")
     suspend fun fetchPokemonDetails(
